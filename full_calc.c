@@ -32,9 +32,11 @@ typedef struct {
 int precedence(char op) {
     if (op == '+' || op == '-') {
         return 1;
-    } else if (op == 'x' || op == '/' || op == '%') {
+    }
+    if (op == 'x' || op == '/' || op == '%') {
         return 2;
-    } else if (op == '^') {
+    }
+    if (op == '^') {
         return 3;
     }
     return 0; // For any other operator, return 0
@@ -52,18 +54,22 @@ TokenList tokenize(const char *s) {
         if (isspace(s[i])) {
             i++;
         } else if (isdigit(s[i]) || s[i] == '.') {
-            double val = strtod(&s[i], NULL);
+            char *endptr;
+            const double val = strtod(&s[i], &endptr);
             tokens.data[tokens.size++] = (Token){NUMBER, val, 0};
-            while (isdigit(s[i]) || s[i] == '.') {
-                i++;
-            }
+            i = endptr - s;
+            // while (isdigit(s[i]) || s[i] == '.') {
+            //     i++;
+            // }
         } else if (is_operator(s[i])) {
-            if (isdigit(s[i+1])) {
-                tokens.data[tokens.size++] = (Token){UNARY_MINUS, 0, s[i++]};
-                i++;
+            char op = s[i];
+            if (op == '-' && (tokens.size == 0 || tokens.data[tokens.size - 1].type == OPERATOR || tokens.data[
+                                  tokens.size - 1].type == PARENT_LEFT)) {
+                tokens.data[tokens.size++] = (Token){UNARY_MINUS, 0, '-'};
             } else {
-                tokens.data[tokens.size++] = (Token){OPERATOR, 0, s[i++]};
+                tokens.data[tokens.size++] = (Token){OPERATOR, 0, op};
             }
+            i++;
         } else if (s[i] == '(') {
             tokens.data[tokens.size++] = (Token){PARENT_LEFT, 0, 0};
             i++;
@@ -131,6 +137,8 @@ TokenList shunting_yard(TokenList infix) {
                 exit(EXIT_FAILURE);
             }
             pop(&op_stack); // Pop the left parenthesis
+        } else if (t.type == UNARY_MINUS) {
+            push(&op_stack, t);
         }
     }
 
@@ -177,11 +185,12 @@ double eval_postfix(TokenList postfix) {
         Token t = postfix.data[i];
         if (t.type == NUMBER) {
             eval_push(&stack, t.value);
-        } else if (t.type == OPERATOR) {
-            double b = eval_pop(&stack);
-            //printf("b : %.2f\n", b);
+        } else if (t.type == UNARY_MINUS) {
             double a = eval_pop(&stack);
-            //printf("a : %.2f\n", a);
+            eval_push(&stack, -a);
+        } else if (t.type == OPERATOR) {
+            const double b = eval_pop(&stack);
+            const double a = eval_pop(&stack);
 
             double result;
 

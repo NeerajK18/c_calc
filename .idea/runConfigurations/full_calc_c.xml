@@ -1,5 +1,6 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="full_calc.c" type="CppFileRunConfiguration" factoryName="CppFileRunConfiguration" PROGRAM_PARAMS="&quot;2 + 3 + 4 x 4 / (6 + 2) &quot;" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="c_calc" TARGET_NAME="full_calc.c" CONFIG_NAME="full_calc.c">
+  <configuration default="false" name="full_calc.c" type="CppFileRunConfiguration" factoryName="CppFileRunConfiguration" PROGRAM_PARAMS="&quot;2 + 3 + 4 x 4 / (6 + -2) &quot;" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="c_calc" TARGET_NAME="full_calc.c" CONFIG_NAME="full_calc.c">
+    <option name="compilerOptions" value="-lm" />
     <option name="sourceFile" value="full_calc.c" />
     <method v="2">
       <option name="com.jetbrains.cidr.cpp.runfile.CppFileBuildBeforeRunTaskProvider$BasicBuildBeforeRunTask" enabled="true" />
